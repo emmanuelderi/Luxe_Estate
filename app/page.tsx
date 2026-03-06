@@ -1,10 +1,14 @@
+"use client";
+
 import Navbar from "@/components/Navbar";
 import SearchHero from "@/components/SearchHero";
 import FeaturedPropertyCard from "@/components/FeaturedPropertyCard";
 import PropertyCard from "@/components/PropertyCard";
 import { featuredProperties, newInMarketProperties } from "@/data/mockProperties";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
   return (
     <>
       <Navbar />
@@ -16,17 +20,17 @@ export default function Home() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="text-2xl font-light text-nordic-dark ">
-                Featured Collections
+                {t('featured_collections')}
               </h2>
               <p className="text-nordic-muted mt-1 text-sm">
-                Curated properties for the discerning eye.
+                {t('featured_collections_sub')}
               </p>
             </div>
             <a
               className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
               href="#"
             >
-              View all <span className="material-icons text-sm">arrow_forward</span>
+              {t('view_all')} <span className="material-icons text-sm">arrow_forward</span>
             </a>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -41,37 +45,34 @@ export default function Home() {
           <div className="flex items-end justify-between mb-8">
             <div>
               <h2 className="text-2xl font-light text-nordic-dark ">
-                New in Market
+                {t('new_in_market')}
               </h2>
               <p className="text-nordic-muted mt-1 text-sm">
-                Fresh opportunities added this week.
+                {t('new_in_market_sub')}
               </p>
             </div>
             <div className="hidden md:flex bg-white  p-1 rounded-lg">
               <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">
-                All
+                {t('filter_all')}
               </button>
               <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark :text-white">
-                Buy
+                {t('filter_buy')}
               </button>
               <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark :text-white">
-                Rent
+                {t('filter_rent')}
               </button>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {newInMarketProperties.map((property, index) => (
-              <div 
-                key={property.id} 
-                className={index === 2 ? "hidden xl:flex" : index === 3 ? "hidden lg:flex xl:flex" : ""}
-              >
+            {newInMarketProperties.map((property) => (
+              <div key={property.id}>
                 <PropertyCard property={property} />
               </div>
             ))}
           </div>
           <div className="mt-12 text-center">
             <button className="px-8 py-3 bg-white  border border-nordic-dark/10  hover:border-mosque hover:text-mosque text-nordic-dark  font-medium rounded-lg transition-all hover:shadow-md">
-              Load more properties
+              {t('load_more')}
             </button>
           </div>
         </section>

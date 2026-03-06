@@ -1,10 +1,12 @@
 import { Property } from "../types/property";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface FeaturedPropertyCardProps {
   property: Property;
 }
 
 export default function FeaturedPropertyCard({ property }: FeaturedPropertyCardProps) {
+  const { t } = useLanguage();
   return (
     <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white  cursor-pointer">
       <div className="aspect-[4/3] w-full overflow-hidden relative">
@@ -15,7 +17,7 @@ export default function FeaturedPropertyCard({ property }: FeaturedPropertyCardP
         />
         {property.badges && property.badges.length > 0 && (
           <div className="absolute top-4 left-4 bg-white/90  backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark ">
-            {property.badges[0]}
+            {property.badges[0] === "Exclusive" ? t('exclusive') : property.badges[0] === "New Arrival" ? t('new_arrival') : property.badges[0]}
           </div>
         )}
         <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90  backdrop-blur-sm flex items-center justify-center text-nordic-dark hover:bg-mosque hover:text-white transition-all">

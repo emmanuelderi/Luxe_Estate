@@ -1,10 +1,12 @@
 import { Property } from "../types/property";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PropertyCardProps {
   property: Property;
 }
 
 export default function PropertyCard({ property }: PropertyCardProps) {
+  const { t } = useLanguage();
   return (
     <article className="bg-white  rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col">
       <div className="relative aspect-[4/3] overflow-hidden">
@@ -21,14 +23,14 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             property.status === "FOR SALE" ? "bg-nordic-dark/90" : "bg-mosque/90"
           }`}
         >
-          {property.status}
+          {property.status === "FOR SALE" ? t('for_sale') : t('for_rent')}
         </div>
       </div>
       <div className="p-4 flex flex-col flex-grow">
         <div className="flex justify-between items-baseline mb-2">
           <h3 className="font-bold text-lg text-nordic-dark ">
             ${property.price.toLocaleString()}
-            {property.pricePerMonth && <span className="text-sm font-normal text-nordic-muted">/mo</span>}
+            {property.pricePerMonth && <span className="text-sm font-normal text-nordic-muted">{t('per_month')}</span>}
           </h3>
         </div>
         <h4 className="text-nordic-dark  font-medium truncate mb-1">
