@@ -1,3 +1,5 @@
+"use client";
+
 import { Property } from "../types/property";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -19,9 +21,8 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <span className="material-icons text-lg">favorite_border</span>
         </button>
         <div
-          className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded ${
-            property.status === "FOR SALE" ? "bg-nordic-dark/90" : "bg-mosque/90"
-          }`}
+          className={`absolute bottom-3 left-3 text-white text-xs font-bold px-2 py-1 rounded ${property.status === "FOR SALE" ? "bg-nordic-dark/90" : "bg-mosque/90"
+            }`}
         >
           {property.status === "FOR SALE" ? t('for_sale') : t('for_rent')}
         </div>
@@ -29,7 +30,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       <div className="p-4 flex flex-col flex-grow">
         <div className="flex justify-between items-baseline mb-2">
           <h3 className="font-bold text-lg text-nordic-dark ">
-            ${property.price.toLocaleString()}
+            ${property.price.toLocaleString('en-US')}
             {property.pricePerMonth && <span className="text-sm font-normal text-nordic-muted">{t('per_month')}</span>}
           </h3>
         </div>

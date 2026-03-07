@@ -1,3 +1,5 @@
+"use client";
+
 import { Property } from "../types/property";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -36,7 +38,7 @@ export default function FeaturedPropertyCard({ property }: FeaturedPropertyCardP
             </p>
           </div>
           <span className="text-xl font-semibold text-mosque ">
-            ${property.price.toLocaleString()}
+            ${property.price.toLocaleString('en-US')}
           </span>
         </div>
         <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5 ">
@@ -47,7 +49,7 @@ export default function FeaturedPropertyCard({ property }: FeaturedPropertyCardP
             <span className="material-icons text-lg">bathtub</span> {property.bathrooms} Baths
           </div>
           <div className="flex items-center gap-2 text-nordic-muted text-sm">
-            <span className="material-icons text-lg">square_foot</span> {property.area.toLocaleString()} m²
+            <span className="material-icons text-lg">square_foot</span> {property.area.toLocaleString('en-US')} m²
           </div>
         </div>
       </div>
